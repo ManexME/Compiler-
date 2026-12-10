@@ -1,0 +1,67 @@
+func main { -- proba txar 3
+
+ 
+ int _a_b, b, c ; -- ERROREA: ez da _ hasieran onartzen. Hau analisi sintaktikoak emango du
+ float d__f, e;       -- ERROREA: ez dira bi _ jarraian onartzen. d _ _ f hartuko ditu. _ EZ DA LEXIKOAN SARTU BEHAR TOKEN GISA
+
+  func prozesatu(int x, y: in){  -- bi parametroak balioz
+    int lag, bueltak_, emaitza, emaitza_1;
+    float f ;
+    (*('' azpiprograma habiaratuak
+     ''  sinbolo taula erabiliz gero, erabilera esparruak ondo kontrolatu '''*)
+  
+    func gehibat (int x:in out)  {
+      x = x + 1;
+    } -- end
+    func kenbat (int x: in out) {
+      x = x - 1;
+    } -- end
+ 
+    lag = y; emaitza = x;
+    while forever {
+      exit if emaitza_1 < 0 ;
+      emaitza_1 = emaitza_1 - 1 * bueltak_ / y;
+    } -- begizta infinitua 
+
+    if emaitza < 1000 {
+      bueltak_ = 0;
+      until lag != 0  loop { -- ERROREA: /= egon behar du
+	-- gehibat($emaitza); ''' prozedura ?? deiak tratatzeko '''
+	-- kenbat(lag);	   ''' prozedura ** deiak tratatzeko '''
+	bueltak_ = bueltak_ + 1;
+      }  -- ; falta zaio
+ 
+   
+      if emaitza_1 == 0000 then { println(emaitza__1); }; -- ERROREA: ezin dira zeroak ezkerretara jarri osoetan
+      if emaitza_1 > 0 then { println(bueltak_); };
+    } #! if amaiera
+  
+    println(bueltak_);
+  } -- prozesatu amaiera
+
+  func gehibi (int x:in out)  { -- parametroa erreferentziaz
+    x = x + 2;
+  } -- amaiera
+
+(*'''*** hemen hasten da  ** / *
+       programa nagusia ***'''*)
+
+  read(a); read(b); read(f);
+  e = 02.6743E2; -- ERROREA: ezin dira zeroak ezkerretara jarri errealetan
+  println(e);
+  e = e * 4.900e+02; -- ERROREA: ezin dira zeroak ezkerretara jarri errealetan esponentean
+  print(e);
+  -- gehibi(f);
+  e = e - 0.5;
+  d = 1/e;
+  println(d);
+  -- prozesatu(a,b);  ''''' Ondoren dauden ikurrak EZ DIRA TOKEN BERRIAK, iruzkin barruan daude * ** &%$·""?¿ñ^[]Çç:;-_,.\ | ! @   **** *** '''''
+  c = c*(c*d)+e;
+  println(c); println(f);
+  
+  -- ERROREA: hainbat ikur oker,EZ DIRA TOKEN BERRIAK eta ez dira onartu behar!! Ez sartu lexikoan!!
+  &%$·""?¿ñ^[]Çç:;-_,.\ |! # @ 
+
+} #
+
+

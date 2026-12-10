@@ -1,0 +1,28 @@
+func main {
+    int a,b,c ;
+    float d,e ;
+    (* hau komentario bat da *)
+    func batu ( int x,y: in; int resul:in out) {
+int aux;
+aux = x;
+resul = y;
+if resul < 1000 then {
+	int iterazioak;  		
+	iterazioak = 0; 
+	while aux /= 0 loop {
+		resul = resul + 1;
+	exit if resul > 1000000 ;
+	aux = aux - 1;
+	iterazioak = iterazioak + 1;
+	} 
+	else {
+		println(iterazioak);
+	};		-- amaitu while
+	};		-- amaitu if
+     }
+     read(a); read(b);
+     d= 1/b;
+ --    batu(a,b,c);    (* azpiprogramen deiak egiten dituztenentzat soilik *)
+     c= c*(c*d)+e;
+}
+

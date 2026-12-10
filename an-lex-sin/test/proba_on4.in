@@ -1,0 +1,52 @@
+-- proba on 4
+-- Gramatikaren egitura desberdinak probatu nahi ditugu%%
+
+func main { 
+  float f;
+  
+  float jose, id1, ax_hjjt;
+
+  func kalkuluko (int a,b,c : in; float z : out){
+  (*kalkuluko funtzioak*****/ kalkuluak era zoroan egingo ditu Zentz4ri6q357k gabe$%&!"MX:Z-*
+   lerro anitzeko iruzkina da'''*)
+    float d,e,f;
+    int  g ;
+   
+    e = ax_hjjt;
+    read(jose);
+    f = e/joseluis;
+    g = 0;
+    z = a/c*b-a;
+    if (z <= 0.6) then {
+        while forever {
+            g = g+1;
+            exit if g > 5000000;
+        };
+    };
+    if (z > 0.7) then {
+        z= 100000.0e-5;
+    };
+    println(z);
+  } -- kalkuluko amaiera
+
+
+  func gehibi (int x: in out)  {
+    x = x + 2;
+  } -- amaiera
+
+
+  read(a); read(b); read(f);
+  e = 2.6743E2;
+  println(e);
+  e = e * 4.9e+2;
+  println(e);
+  -- gehibi(f);
+  e = e - 0.5;
+  d = 1/e;
+  println(d);
+ -- prozesatu(a,b); '''** prozedura * ** &%$·""?¿ñ^[]Çç:;_,.\ | ! @ **** deiak tratatzeko ***// '''
+  c = c*(c*d)+e;
+  println(c); println(f);
+} -- main amaiera
+
+

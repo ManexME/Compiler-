@@ -1,0 +1,8 @@
+func main {
+    int x, y;
+    read(x); read(y);
+
+    if x >= 50 && y /= 0 then {
+        println(x);
+    };
+}

@@ -1,0 +1,38 @@
+func main { 
+-- proba on 6; azpiprogramen kudeaketa, kontrol egituretako jauziak
+  int a, b;
+  float e;
+
+  func prozesatu(int x: in; int y: in out) { 
+    int lag;
+    
+    (* azpiprograma habiaratua *)
+    func gehibat (int z: in out) {
+      z = z + 1;
+    } 
+    
+    lag = x; 
+    
+    while forever {
+      exit if lag < 0 ;
+      lag = lag - 1;
+    }; 
+
+    if x < 10 then { 
+      until y /= 0 loop { 
+        y = y - 1;
+      }; 
+      println(y); 
+    }; 
+  } 
+
+  read(a); 
+  b = 10;
+  e = 2.6743E2; 
+  
+  e = e * 4.9e+2; 
+  e = e - 0.5;
+  
+  println(b); 
+  println(e);
+}

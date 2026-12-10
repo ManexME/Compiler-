@@ -1,0 +1,59 @@
+func main {  -- proba on 3
+   int a, b, c ;
+   float d, e;
+   float f; 
+  func prozesatu(int x,y: in out){  -- bi parametroak balioz
+    int lag, bueltak_, emaitza, emaitza_1;
+    (* azpiprograma habiaratuak
+     **  sinbolo taula erabiliz gero, erabilera esparruak ondo kontrolatu )*)
+  
+    func gehibat (int x: in out)  {
+      x = x + 1;
+    } -- end
+    func kenbat (int x:in out) {
+      x = x - 1;
+    } -- end
+ 
+    lag = y; 
+    emaitza = x;
+    while forever{
+      exit if emaitza_1 < 0 ;
+      emaitza_1 = emaitza_1 - 1 * bueltak_ / y;
+    }; -- begizta infinitua 
+
+    if emaitza < 1000 then {
+      bueltak_ = 0;
+      while lag /= 0 loop {
+	-- gehibat(emaitza); (* prozedura ?? deiak tratatzeko *)
+	-- kenbat(lag);	   (* prozedura ** deiak tratatzeko *)
+	bueltak_ = bueltak_ + 1;
+      } else { println (emaitza); };  -- while else
+   
+      if emaitza_1 == 0 then { println(emaitza_1); };
+      if emaitza_1 > 0 then { println(bueltak_); };
+      
+    }; --! if amaiera
+  
+    println(bueltak_);
+  } -- prozesatu amaiera
+
+  func gehibi (int x: in out)  { -- parametroa erreferentziaz
+    x = x + 2;
+  } -- amaiera
+
+(**** hemen hasten da  ** / *
+       programa nagusia ****)
+
+  read(a); read(b); read(f);
+  e = 2.6743E2;
+  println(e);
+  e = e * 4.9e+2;
+  println(e);
+  -- gehibi(f);
+  e = e - 0.5;
+  d = 1/e;
+  println(d);
+  -- prozesatu(a,b);   (*''' Ondoren dauden ikurrak EZ DIRA TOKEN BERRIAK, iruzkin barruan daude * ** &%$·""?¿ñ^[]Çç:;_,.\ | ! @   **** *** '''*)
+  c = c*(c*d)+e;
+  println(c); println(f);
+} -- main amaiera
