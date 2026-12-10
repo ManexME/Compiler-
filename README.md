@@ -1,36 +1,35 @@
-# Compilador a Código Intermedio (Flex, Bison y C++)
+# Compiler to Intermediate Code (Flex, Bison, and C++)
 
-Compilador desarrollado en **Flex**, **Bison** y **C++** (Grupo **E03** — Yunes Cherqui, Gorka Ituarte y Manex Martin) que traduce programas escritos en un lenguaje imperativo de alto nivel a **código intermedio de tres direcciones**, implementando análisis léxico, sintáctico y generación de código mediante un **Esquema de Traducción Dirigido por la Sintaxis (ETDS / SZIE)** y **backpatching**.
+A compiler developed using **Flex**, **Bison**, and **C++** (Group **E03** — Yunes Cherqui, Gorka Ituarte, and Manex Martin) that translates programs written in a high-level imperative language into **three-address intermediate code**. It implements lexical and syntactic analysis, as well as code generation, using a **Syntax-Directed Translation Scheme (SDTS)** and **backpatching**.
 
-## Características principales
+## Key Features
 
-### 1. Análisis Léxico (`tokens.l`)
-- **Identificadores y literales:** Reconocimiento de identificadores (`[a-zA-Z](_?[a-zA-Z0-9])*_?`), constantes enteras (`kte_osoko`) y constantes reales (`kte_erreal`) con soporte para notación científica (`e` / `E`).
-- **Tipos y palabras reservadas:** Soporte para `int`, `float`, `func`, `main`, `in`, `out`, `if`, `then`, `while`, `forever`, `loop`, `else`, `until`, `exit`, `read`, `println` y `for`.
-- **Comentarios:** Soporte para comentarios de una línea (`-- ...`) y comentarios multilínea (`(* ... *)`).
+### 1. Lexical Analysis (`tokens.l`)
+- **Identifiers and literals:** Recognition of identifiers (`[a-zA-Z](_?[a-zA-Z0-9])*_?`), integer constants (`kte_osoko`), and real constants (`kte_erreal`), including support for scientific notation (`e` / `E`).
+- **Types and reserved words:** Support for `int`, `float`, `func`, `main`, `in`, `out`, `if`, `then`, `while`, `forever`, `loop`, `else`, `until`, `exit`, `read`, `println`, and `for`.
+- **Comments:** Support for single-line comments (`-- ...`) and multi-line comments (`(* ... *)`).
 
-### 2. Análisis Sintáctico y Semántico (`parser.y`)
-- **Estructura modular y subprogramas anidados:** Programa principal `func main { ... }` con soporte para declaración de funciones/procedimientos anidados (`func nombre(...)`).
-- **Paso de parámetros:** Gestión de parámetros por valor (`in` $\rightarrow$ `val_int` / `val_real`) y por referencia (`out`, `in out` $\rightarrow$ `ref_int` / `ref_real`).
-- **Estructuras de control:**
-  - Condicionales: `if <expr> then { ... }`
-  - Bucles: `while forever { ... }`, `while <expr> loop { ... } else { ... }`, `until <expr> loop { ... }` y `for (id = expr; expr; id = expr) { ... }`
-  - Salto de salida de bucle: `exit if <expr>;`
-- **Expresiones y precedencia:** Operadores aritméticos (`+`, `-`, `*`, `/`), relacionales (`==`, `/=`, `<`, `>`, `<=`, `>=`) y booleanos con evaluación en cortocircuito (`&&`, `||`, `!`), resolviendo conflictos de precedencia mediante directivas `%left` y `%nonassoc` de Bison.
-- **Entrada / Salida:** Instrucciones `read(id);` y `println(expr);`.
+### 2. Syntactic and Semantic Analysis (`parser.y`)
+- **Modular structure and nested subprograms:** A main program `func main { ... }` with support for the declaration of nested functions/procedures (`func name(...)`).
+- **Parameter passing:** Handling of parameters by value (`in` $\rightarrow$ `val_int` / `val_real`) and by reference (`out`, `in out` $\rightarrow$ `ref_int` / `ref_real`). - **Control structures:**
+- Conditionals: `if <expr> then { ... }`
+- Loops: `while forever { ... }`, `while <expr> loop { ... } else { ... }`, `until <expr> loop { ... }`, and `for (id = expr; expr; id = expr) { ... }`
+- Loop exit: `exit if <expr>;`
+- **Expressions and precedence:** Arithmetic operators (`+`, `-`, `*`, `/`), relational operators (`==`, `/=`, `<`, `>`, `<=`, `>=`), and boolean operators with short-circuit evaluation (`&&`, `||`, `!`); precedence conflicts are resolved using Bison’s `%left` and `%nonassoc` directives.
+- **Input/Output:** `read(id);` and `println(expr);` instructions.
 
-### 3. Generación de Código Intermedio
-- **Variables temporales:** Generación automática de temporales (`%t1`, `%t2`, ...) para la evaluación de expresiones aritméticas.
-- **Backpatching:** Uso de marcadores (`M`, `N`) y listas de referencias pendientes (`true`, `false`, `exit`, `hurrengoa`) para completar dinámicamente las direcciones de salto (`if ... goto`, `goto`).
+### 3. Intermediate Code Generation
+- **Temporary variables:** Automatic generation of temporaries (`%t1`, `%t2`, ...) for the evaluation of arithmetic expressions.
+- **Backpatching:** Use of markers (`M`, `N`) and lists of pending references (`true`, `false`, `exit`, `hurrengoa`) to dynamically resolve jump addresses (`if ... goto`, `goto`).
 
-## Requisitos y compilación
+## Requirements and Compilation
 
-Requiere tener instalados `flex`, `bison` y un compilador de C++ (`g++`).
+Requires `flex`, `bison`, and a C++ compiler (`g++`) to be installed.
 
 ```bash
-# Generar el analizador sintáctico y léxico
+# Generate the parser and lexer
 bison -d parser.y
 flex tokens.l
 
-# Compilar el proyecto
+# Compile the project
 g++ lex.yy.c parser.tab.c *.cpp -o compilador
